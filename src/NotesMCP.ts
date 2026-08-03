@@ -1,10 +1,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
+import "dotenv/config";
 import fs from "fs/promises";
 import path from "path";
 
-const VAULT_PATH = "C:\\Users\\perve\\Documents\\Notes\\GeneralNotes";
+const VAULT_PATH = process.env.VAULT_PATH;
+if (!VAULT_PATH) {
+  console.error("VAULT_PATH environment variable is not set");
+  process.exit(1);
+}
 
 const server = new McpServer({ name: "obsidian-vault", version: "1.0.0"});
 

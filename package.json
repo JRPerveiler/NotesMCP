@@ -8,6 +8,7 @@
     "dev": "tsx src/NotesMCP.ts"
   },
   "dependencies": {
+    "dotenv": "^16.4.5",
     "@modelcontextprotocol/sdk": "^1.0.0",
     "zod": "^3.23.0"
   },
