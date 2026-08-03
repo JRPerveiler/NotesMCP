@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import fs from "fs/promises";
 import path from "path";
@@ -20,3 +21,14 @@ server.registerTool(
         return { content: [{ type: "text", text: content }] };
     }
 );
+
+async function main() {
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+    console.error("Obsidian MCP server running on stdio");
+}
+
+main().catch((err) => {
+    console.error("Fatal error starting server:", err);
+    process.exit(1);
+});
